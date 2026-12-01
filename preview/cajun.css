@@ -1,0 +1,109 @@
+/* Roux's Cajun/NOLA layer — hand-written, loads after styles.css (compiled Tailwind). */
+:root{
+  --mg-purple:#4a1854; --mg-green:#2f6b45; --mg-gold:#c9a84c;
+  --ink-plum:#2c0b32; --deep:#14040f; --paper:#fbf7f0; --cream:#f6efe2; --line:#e4d6c4;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .04 0 0 0 0 .2 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html{scroll-padding-top:5rem}
+/* Skip link */
+.skip-link{position:fixed;left:1rem;top:-4rem;z-index:100;background:var(--mg-gold);color:var(--deep);font-weight:600;padding:.75rem 1rem;border-radius:999px;transition:top .2s}
+.skip-link:focus{top:1rem}
+/* Focus: gold on dark, plum on light (gold on cream is only ~2:1) */
+.on-light a:focus-visible,.on-light button:focus-visible{outline-color:var(--mg-purple)}
+/* Textures */
+.grain{background-image:var(--grain)}
+.grain-dark{background-image:var(--grain),radial-gradient(120% 80% at 50% 0%,rgba(74,24,84,.55),transparent 70%)}
+/* Iron-lace balcony rail (original SVG, tinted via mask) */
+.iron-lace{display:block;height:26px;background-color:var(--mg-gold);opacity:.55;
+  -webkit-mask:url(images/iron-lace.svg) repeat-x center/52px 26px;mask:url(images/iron-lace.svg) repeat-x center/52px 26px}
+.iron-lace.plum{background-color:var(--mg-purple);opacity:.35}
+/* Mardi Gras tri-rule, used sparingly under kickers */
+.mg-rule{display:block;height:3px;width:64px;border-radius:3px;margin-top:.7rem;
+  background:linear-gradient(90deg,var(--mg-purple) 0 33.3%,var(--mg-green) 33.3% 66.6%,var(--mg-gold) 66.6%)}
+.mg-rule.center{margin-inline:auto}
+.fleur-sep{display:flex;align-items:center;gap:1rem;color:var(--mg-gold)}
+.fleur-sep::before,.fleur-sep::after{content:"";height:1px;flex:1;background:currentColor;opacity:.5}
+.fleur-sep i{width:18px;height:25px;background:currentColor;-webkit-mask:url(images/fleur.svg) center/contain no-repeat;mask:url(images/fleur.svg) center/contain no-repeat}
+
+/* Favorites cards */
+.fav-card{position:relative;transition:transform .25s ease,box-shadow .25s ease}
+.fav-card::after{content:"";position:absolute;inset:6px;border:1px solid rgba(201,168,76,.28);border-radius:.6rem;pointer-events:none}
+.fav-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+.fav-card img{transition:transform .6s ease}
+.fav-card:hover img{transform:scale(1.04)}
+.fav-order{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;margin-top:.25rem;font-size:.8rem;font-weight:600;letter-spacing:.04em;color:var(--mg-gold)}
+.fav-order:hover{color:#e4c76a}
+
+/* Order-ahead tickets */
+.ticket{position:relative;display:flex;flex-direction:column;background:var(--paper);color:var(--ink-plum);border-radius:14px;padding:1.5rem 1.4rem 1.4rem;
+  box-shadow:0 20px 40px -24px rgba(0,0,0,.8);
+  -webkit-mask:radial-gradient(circle 9px at 0 calc(100% - 96px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% calc(100% - 96px),#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 9px at 0 calc(100% - 96px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% calc(100% - 96px),#0000 98%,#000) right/51% 100% no-repeat}
+.ticket .perf{position:absolute;left:14px;right:14px;bottom:96px;border-top:2px dashed rgba(74,24,84,.22)}
+.ticket .act{margin-top:auto;padding-top:2.5rem;min-height:calc(96px + 2.5rem - 1.4rem);display:flex;flex-direction:column;justify-content:center;gap:.5rem}
+.ticket h3{font-family:var(--font-display);font-size:1.75rem;line-height:1.1;color:var(--ink-plum)}
+.ticket .tag{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mg-green)}
+.btn-plum{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.4rem;border-radius:999px;background:var(--ink-plum);color:var(--cream);font-weight:600}
+.btn-plum:hover{background:var(--mg-purple)}
+.btn-gold{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.6rem;border-radius:999px;background:var(--mg-gold);color:var(--deep);font-weight:600}
+.btn-gold:hover{background:#e4c76a}
+
+/* Menu: bistro card with dotted leaders */
+.menu-tabs{display:flex;gap:.5rem;overflow-x:auto;padding:.25rem .25rem .75rem;scrollbar-width:none;
+  -webkit-mask:linear-gradient(90deg,#000 88%,#0000);mask:linear-gradient(90deg,#000 88%,#0000)}
+@media (min-width:1024px){.menu-tabs{justify-content:center;-webkit-mask:none;mask:none}}
+.menu-tabs::-webkit-scrollbar{display:none}
+.menu-tab{flex:none;min-height:44px;padding:0 1.1rem;border-radius:999px;border:1px solid var(--line);background:rgba(232,220,200,.55);color:var(--ink-plum);font-size:.875rem;font-weight:500;white-space:nowrap}
+.menu-tab:hover{border-color:var(--mg-gold)}
+.menu-tab[aria-selected="true"]{background:var(--ink-plum);color:var(--cream);border-color:var(--ink-plum);box-shadow:inset 0 -3px 0 var(--mg-gold)}
+.menu-card{position:relative;margin-top:1.5rem;padding:2rem 1.25rem 1.5rem;border:1px solid var(--line);border-radius:18px;background-color:var(--paper);background-image:var(--grain);box-shadow:0 30px 60px -40px rgba(44,11,50,.45)}
+.menu-card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(201,168,76,.6);border-radius:12px;pointer-events:none}
+@media (min-width:640px){.menu-card{padding:2.75rem 2.75rem 2.25rem}}
+.menu-card-head{text-align:center}
+.menu-card-head h3{font-family:var(--font-display);font-size:2.1rem;line-height:1.1;color:var(--ink-plum)}
+.menu-card-head p{margin-top:.4rem;font-size:.9rem;color:#6b5b63}
+.menu-list{margin-top:1.5rem;display:grid;gap:0 3rem}
+@media (min-width:900px){.menu-list{grid-template-columns:1fr 1fr}}
+.menu-item{padding:.9rem 0;border-bottom:1px solid rgba(228,214,196,.8);break-inside:avoid}
+.menu-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .5rem}
+.menu-name{font-weight:600;color:#1c1418}
+.menu-dots{flex:1;min-width:1.25rem;border-bottom:2px dotted rgba(74,24,84,.28);transform:translateY(-.3rem)}
+.menu-price{font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:var(--ink-plum);text-align:right;white-space:nowrap;margin-left:auto}
+.menu-note{margin-top:.25rem;font-size:.85rem;line-height:1.45;color:#6b5b63}
+.fav-mark{display:inline-block;width:11px;height:15px;margin-left:.35rem;vertical-align:-1px;background:var(--mg-gold);-webkit-mask:url(images/fleur.svg) center/contain no-repeat;mask:url(images/fleur.svg) center/contain no-repeat}
+.menu-foot{margin-top:1.5rem;display:flex;flex-direction:column;align-items:center;gap:.75rem;text-align:center;font-size:.8rem;color:#6b5b63}
+
+/* Happy hour */
+.hh-card{border:1px solid rgba(201,168,76,.3);border-radius:14px;background:rgba(20,4,15,.5);padding:1.25rem 1.25rem 1.1rem}
+.hh-card h3{font-family:var(--font-display);font-size:1.6rem;color:var(--mg-gold);line-height:1.1}
+.hh-card p{margin-top:.4rem;font-size:.9rem;color:rgba(246,239,226,.75)}
+
+/* NOLA street-tile address plate (original CSS take on the sidewalk tile style) */
+.street-tile{display:inline-grid;grid-auto-flow:column;gap:3px;padding:6px;background:#f4f1ea;border-radius:6px;box-shadow:inset 0 0 0 2px #1f3f73,0 10px 30px -14px rgba(0,0,0,.6)}
+.street-tile span{display:grid;place-items:center;width:2.05rem;height:2.6rem;background:#fff;border:1px solid #d9d4c7;color:#1f3f73;font-family:var(--font-display);font-weight:700;font-size:1.45rem;letter-spacing:0}
+.street-tile span.sp{width:.9rem;border-color:transparent;background:transparent}
+@media (max-width:420px){.street-tile span{width:1.6rem;height:2.15rem;font-size:1.15rem}.street-tile span.sp{width:.5rem}}
+.visit-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;min-height:20rem;border-radius:18px;padding:1.75rem;color:var(--cream);
+  background-color:var(--ink-plum);background-image:var(--grain),radial-gradient(110% 90% at 100% 0%,rgba(74,24,84,.9),transparent 60%)}
+.visit-card .iron-lace{position:absolute;left:0;right:0;bottom:14px}
+
+/* Crop the black strip baked into the left edge of deck-boil.jpg */
+.crop-left{overflow:hidden;border-radius:.75rem}
+.crop-left img{transform:scale(1.09);transform-origin:100% 50%}
+
+/* Story */
+.story-panel{position:relative;border-radius:20px;padding:2rem 1.5rem;background-color:var(--cream);background-image:var(--grain);border:1px solid var(--line)}
+@media (min-width:640px){.story-panel{padding:3rem}}
+
+@media (prefers-reduced-motion:reduce){.fav-card,.fav-card img{transition:none}.fav-card:hover{transform:none}.fav-card:hover img{transform:none}}
+
+/* Utilities not present in the compiled Tailwind build */
+.max-w-56{max-width:14rem}.mt-12{margin-top:3rem}.mb-8{margin-bottom:2rem}.gap-5{gap:1.25rem}.pt-14{padding-top:3.5rem}
+/* Mobile: favorites become a swipe row instead of six full-screen cards */
+.swipe-hint{display:none}
+@media (max-width:639px){
+  #favorites ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.9rem;margin-inline:-1rem;padding:0 1rem .75rem;scrollbar-width:none}
+  #favorites ul::-webkit-scrollbar{display:none}
+  #favorites ul>li{flex:0 0 82%;scroll-snap-align:start}
+  .swipe-hint{display:block;margin-top:.5rem;font-size:.8rem;color:rgba(246,239,226,.7)}
+}
