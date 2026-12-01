@@ -107,3 +107,96 @@ html{scroll-padding-top:5rem}
   #favorites ul>li{flex:0 0 82%;scroll-snap-align:start}
   .swipe-hint{display:block;margin-top:.5rem;font-size:.8rem;color:rgba(246,239,226,.7)}
 }
+
+/* Layout v2 */
+.header-util{display:none;min-height:44px;align-items:center;padding:0 .65rem;font-size:.875rem;font-weight:600;color:rgba(246,239,226,.85)}
+@media (min-width:640px){.header-util.is-call{display:inline-flex}}
+@media (min-width:768px){.header-util{display:inline-flex}}
+.header-util:hover{color:var(--mg-gold)}
+.hero-meta a{color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.55);text-underline-offset:3px}
+.hero-meta a:hover{color:var(--mg-gold)}
+
+/* Shorter hero; the deck photo is brighter, so the scrim is heavier */
+.hero-v2{min-height:auto}
+.hero-v2 .hero-scrim{background:
+  linear-gradient(to top, #14040f 0%, rgba(20,4,15,.88) 28%, rgba(20,4,15,.45) 58%, rgba(20,4,15,.25) 100%),
+  linear-gradient(90deg, rgba(20,4,15,.55) 0%, transparent 55%)}
+@media (min-width:768px){
+  .hero-v2{min-height:78vh}
+}
+@media (max-width:639px){
+  .hero-v2{min-height:0}
+  #favorites{padding-top:2.5rem;padding-bottom:2.5rem}
+}
+
+/* Hours / location / call strip directly under the hero */
+.hours-strip{background:var(--paper);color:var(--ink-plum);border-bottom:1px solid var(--line)}
+.hours-strip-inner{display:grid;gap:1.25rem;max-width:72rem;margin:0 auto;padding:1.15rem 1rem}
+@media (min-width:900px){
+  .hours-strip-inner{grid-template-columns:1.3fr 1.1fr auto;align-items:center;gap:2rem;padding:1.15rem 1.5rem}
+}
+.hs-k{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mg-purple);margin-bottom:.25rem}
+.hs-sub{margin-top:.25rem;font-size:.8rem;color:#6b5b63}
+.hs-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.hs-actions .btn-plum,.hs-actions .btn-gold{min-height:44px;padding:0 1.1rem;font-size:.9rem}
+.hours-strip a:not(.btn-plum):not(.btn-gold){text-decoration:underline;text-decoration-color:rgba(74,24,84,.45);text-underline-offset:3px}
+.hours-strip a:not(.btn-plum):not(.btn-gold):hover{color:var(--mg-purple)}
+
+/* Menu tab swipe hint (mobile only) */
+.tab-hint{display:none}
+@media (max-width:1023px){
+  .tab-hint{display:block;margin:1rem 0 0;font-size:.8rem;color:#6b5b63;text-align:left}
+}
+
+/* Food truck typography panel — photo omitted (garbled painted number) */
+.truck-panel{max-width:40rem;padding:1.5rem 0}
+
+/* Sticky mobile utility bar */
+.util-bar{display:none}
+@media (max-width:1023px){
+  html{scroll-padding-bottom:6rem}
+  .has-util-bar{padding-bottom:5.75rem}
+  .has-util-bar :focus-visible{scroll-margin-bottom:6rem;scroll-margin-top:5.5rem}
+  .util-bar{
+    display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:0;
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:color-mix(in oklab, var(--ink-plum) 96%, transparent);
+    box-shadow:0 -10px 30px -16px rgba(0,0,0,.7);
+    padding:.45rem .55rem calc(.45rem + env(safe-area-inset-bottom));
+    backdrop-filter:blur(12px)
+  }
+  .util-bar a{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;border-radius:999px;font-size:.85rem;font-weight:600;
+    color:var(--cream)
+  }
+  .util-bar a.is-order{background:var(--mg-gold);color:var(--deep)}
+  .util-bar a:not(.is-order):hover{color:var(--mg-gold)}
+  .util-bar a:focus-visible{outline-offset:2px}
+  .util-bar a.is-order:focus-visible{outline-color:var(--cream)}
+  #mobile-nav{max-height:calc(100svh - 4rem);overflow-y:auto}
+  #mobile-nav nav{padding-bottom:6rem}
+}
+
+@media (max-width:899px){
+  .hours-strip .hs-item:nth-child(2),
+  .hours-strip .hs-actions{display:none}
+  .hours-strip-inner{padding:.85rem 1rem 1rem}
+  .hero-v2{padding-bottom:0}
+}
+.hero-v2 img{object-position:center 70%}
+
+/* Spacing utilities missing from the compiled stylesheet */
+@media (min-width:40rem){
+  .sm\:gap-x-6{column-gap:1.5rem}
+  .sm\:pb-12{padding-bottom:3rem}
+  .sm\:pt-24{padding-top:6rem}
+}
+@media (min-width:64rem){
+  .lg\:pb-16{padding-bottom:4rem}
+}
+@media (min-width:80rem){
+  .xl\:gap-6{gap:1.5rem}
+}
+.text-\[0\.65rem\]{font-size:.65rem;line-height:1.2}
+.border-cream\/25{border-color:color-mix(in oklab, var(--color-cream) 25%, transparent)}
