@@ -1,0 +1,22 @@
+/* Entrance film (once per session, skippable). Poster only; the file is not preloaded. */
+#intro{position:fixed;inset:0;z-index:1000;display:none;background:#14040f center/contain no-repeat;color:#f6efe2;font-family:Outfit,system-ui,sans-serif}
+html.intro-on #intro{display:block}
+html.intro-landscape #intro{background-image:url("images/intro-poster-16x9.jpg")}
+html.intro-portrait #intro{background-image:url("images/intro-poster-9x16.jpg")}
+html.intro-on body{overflow:hidden}
+#intro.is-closing{opacity:0;transition:opacity .6s ease;pointer-events:none}
+#intro video{position:absolute;inset:0;z-index:1;width:100%;max-width:none;height:100%;object-fit:contain;background:#14040f}
+#intro .intro-bar{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top));right:14px;left:14px;display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap}
+#intro button{font:600 15px/1.2 Outfit,system-ui,sans-serif;letter-spacing:.03em;border-radius:999px;min-height:48px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+#intro .intro-ghost{background:rgba(20,4,15,.62);color:#f6efe2;border:1px solid rgba(201,168,76,.75);backdrop-filter:blur(6px)}
+#intro .intro-ghost:hover{background:rgba(44,11,50,.9)}
+#intro .intro-sound{margin-right:auto;background:#c9a84c;color:#14040f;border:1px solid #c9a84c;font-size:16px;padding:0 22px}
+#intro .intro-sound:hover{background:#dcbd63}
+#intro.is-sound .intro-sound{background:rgba(20,4,15,.62);color:#f6efe2;border:1px solid rgba(201,168,76,.75);font-size:15px}
+#intro :focus-visible{outline:3px solid #f6efe2;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  #intro{display:none!important}
+  html.intro-on body{overflow:auto}
+  #intro.is-closing{transition:none}
+}
+html.intro-on .skip-link{display:none}

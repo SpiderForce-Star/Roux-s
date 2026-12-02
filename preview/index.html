@@ -32,8 +32,40 @@
   #mobile-nav[hidden]{display:none}
   header.is-solid{background:color-mix(in oklab, var(--color-plum-deep) 95%, transparent);box-shadow:var(--shadow-nav);backdrop-filter:blur(12px)}
 </style>
+<link rel="stylesheet" href="intro.css"/>
+<script>
+/* Before first paint: entrance film once per session, unless ?intro=1.
+   Reduced motion always skips. Save-Data and very slow connections skip unless ?intro=1. */
+(function(){try{
+  var q=location.search, force=/[?&]intro=1(?:&|$)/.test(q);
+  if(!force&&sessionStorage.getItem('rouxsIntroSeen'))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!force&&/[?&]nointro\b/.test(q))return;
+  var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  if(!force&&c&&(c.saveData||c.effectiveType==='slow-2g'||c.effectiveType==='2g'))return;
+  var portrait=window.innerHeight>window.innerWidth&&window.innerWidth>0;
+  document.documentElement.classList.add('intro-on', portrait?'intro-portrait':'intro-landscape');
+  /* If intro.js never starts playback, drop the overlay. intro.js clears this. */
+  window.__rouxIntroWatch=setTimeout(function(){
+    var root=document.documentElement;
+    root.classList.remove('intro-on','intro-portrait','intro-landscape');
+    var el=document.getElementById('intro'); if(el) el.remove();
+  },10000);
+}catch(e){}})();
+</script>
 </head>
 <body class="bg-cream text-ink font-body antialiased has-util-bar">
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-describedby="intro-desc"
+     data-src-landscape="videos/intro-16x9.mp4" data-src-portrait="videos/intro-9x16.mp4"
+     data-poster-landscape="images/intro-poster-16x9.jpg" data-poster-portrait="images/intro-poster-9x16.jpg">
+  <h2 id="intro-title" class="sr-only">Roux’s Creole Cafe entrance film</h2>
+  <p id="intro-desc" class="sr-only">A short film with music and no spoken dialogue. It ends on a card with the address, parking in the rear, delivery, and the Toast order link, then fades into the site. Choose Skip intro, or press Escape, to enter the site. Choose Tap to play with sound to hear the music.</p>
+  <video playsinline preload="none" aria-label="Entrance film for Roux’s Creole Cafe. Music and pictures, no speech."></video>
+  <div class="intro-bar">
+    <button type="button" class="intro-sound" data-intro-sound aria-pressed="false">Tap to play with sound</button>
+    <button type="button" class="intro-ghost" data-intro-skip aria-keyshortcuts="Escape">Skip intro</button>
+  </div>
+</div>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 ">
@@ -420,4 +452,5 @@
       if(e.key==='Home') j=0; if(e.key==='End') j=tabs.length-1; if(j!==null){e.preventDefault();select(tabs[j],true);}});});
 })();
 </script>
+<script src="intro.js" defer></script>
 </body></html>

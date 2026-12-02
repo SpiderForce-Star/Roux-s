@@ -20,3 +20,9 @@ After enabling GitHub Pages (Settings → Pages → Deploy from branch: main / r
 
 ## How to edit
 Simply edit `index.html` and commit the changes. The site updates automatically on GitHub Pages.
+
+## Preview entrance video
+
+`/preview` opens with a skippable entrance film (v5), once per browser session. `?intro=1` shows it again. Reduced motion skips it, and so do Save-Data and very slow connections.
+
+The film is AI-generated clips and graphics, and all on-screen text is rendered in code. The crawfish étouffée and fried green tomatoes images are placeholder-quality preview photos until the restaurant supplies real ones. File notes are in `preview/videos/INTRO-SOURCES.md`.
