@@ -128,7 +128,7 @@ A calm, nearly static luxurious background for titles: a deep plum-to-black velv
 
 ## D. Website rotation spec
 
-**Menu pool** (`/data/intro-menu.json`, photo paths are placeholders; the ones marked "exists" are already in `preview/images/`):
+**Menu pool** (`/data/intro-menu.json`, photo paths are placeholders):
 ```json
 [
   { "id": "shrimp-poboy",      "name": "Shrimp Po'boy",           "price": "Half $13",               "photo": "/images/poboy-shrimp.jpg",          "category": "poboy" },
@@ -143,7 +143,7 @@ A calm, nearly static luxurious background for titles: a deep plum-to-black velv
   { "id": "zapps",             "name": "Zapp's Chips",            "price": "$2.75",                  "photo": "/images/zapps.jpg",                 "category": "side", "rotate": false }
 ]
 ```
-These photos already exist: `poboy-shrimp`, `oysters`, `gumbo`, `fried-green-tomatoes`, `beignets`, `etouffee`. Alligator Bites must use a real photo of the dish only, never an alligator image. Zapp's is excluded from rotation because a branded chip bag does not fit the luxe intro.
+These photos already exist in `preview/images/`: `poboy-shrimp`, `oysters`, `gumbo`, `fried-green-tomatoes`, `beignets`, `etouffee`. Alligator Bites must use a real photo of the dish only, never an alligator image. Zapp's is excluded from rotation because a branded chip bag does not fit the luxe intro.
 
 **Rules:**
 - An item is eligible when `rotate !== false`, and either `seasonal !== false` or today ≥ `seasonStart`. Crawfish therefore enters the pool on its own on 2027-02-15. Before that date, the end card may show "Crawfish season returns Feb–Mar".
